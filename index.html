@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Attendance System</title>
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <h1>Employee Attendance System</h1>
+        <div class="nav-right">
+            <span>Dashboard</span>
+            <span id="userEmail"></span>
+            <button id="logoutBtn" class="btn" hidden>Log out</button>
+        </div>
+    </nav>
+
+    <p id="connectionStatus" class="connection" role="status" hidden></p>
+
+    <section id="loginCard" class="card login">
+        <h2>Staff login</h2>
+        <form id="loginForm">
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="username" required>
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="current-password" required>
+            <button id="loginBtn" class="btn primary" type="submit">Log in</button>
+        </form>
+        <p id="loginMessage" class="message" role="status" aria-live="polite">Checking login...</p>
+    </section>
+
+    <main id="dashboard" class="dashboard" hidden>
+        <section class="card">
+            <h2>Mark attendance</h2>
+            <p class="clock" id="clock"></p>
+            <p class="muted" id="today"></p>
+
+            <label for="employeeName">Employee name</label>
+            <input id="employeeName" maxlength="50" autocomplete="name" placeholder="e.g. Priya Kumar">
+
+            <label for="employeeId">Employee ID</label>
+            <input id="employeeId" maxlength="20" placeholder="e.g. EMP001">
+
+            <div class="actions">
+                <button id="checkInBtn" class="btn primary">Check In</button>
+                <button id="checkOutBtn" class="btn">Check Out</button>
+            </div>
+
+            <p>Status: <span id="attendanceStatus" class="badge">Not checked in</span></p>
+            <p class="muted">Check-in: <strong id="checkInTime">--</strong></p>
+            <p class="muted">Check-out: <strong id="checkOutTime">--</strong></p>
+            <p id="message" class="message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="card">
+            <div class="card-head">
+                <h2>Employee location map</h2>
+                <button id="locateBtn" class="btn">Locate me</button>
+            </div>
+
+            <!-- MAP CONTAINER (from step1.html) -->
+            <div id="map"></div>
+
+            <div class="map-info">
+                <p>Latitude: <strong id="latValue">--</strong></p>
+                <p>Longitude: <strong id="lngValue">--</strong></p>
+                <p>Map provider: OpenStreetMap</p>
+                <p id="mapStatus" class="badge present">Loading Map...</p>
+            </div>
+        </section>
+
+        <section class="card history">
+            <div class="card-head">
+                <h2>Attendance history</h2>
+                <button id="clearBtn" class="btn danger" hidden>Clear records</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Name</th>
+                            <th>Date</th>
+                            <th>Check-in</th>
+                            <th>Check-out</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
